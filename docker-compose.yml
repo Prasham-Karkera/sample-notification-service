@@ -1,0 +1,34 @@
+name: ka-chow-notification-service
+
+services:
+  notification-service:
+    build: .
+    container_name: fleetbite-notification-service
+    ports:
+      - "8004:8004"
+    environment:
+      NOT_DATABASE_URL: postgresql+asyncpg://postgres:postgres@notification-db:5432/fb_notifications
+    depends_on:
+      notification-db:
+        condition: service_healthy
+    networks:
+      - fleetbite-network
+
+  notification-db:
+    image: postgres:16
+    container_name: fleetbite-notification-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: fb_notifications
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - fleetbite-network
+
+networks:
+  fleetbite-network:
+    external: true
