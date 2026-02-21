@@ -25,3 +25,8 @@ async def readiness() -> HealthResponse:
 async def test_endpoint() -> dict[str, str]:
     """Sample endpoint for manual testing and validation."""
     return {"message": "Notification service is reachable and responsive!"}
+
+@router.get("/test2", tags=["Testing"])
+async def test_endpoint() -> dict[str, str]:
+    """Sample endpoint for manual testing and validation."""
+    return {"message": "Notification service is reachable and responsive!"}
